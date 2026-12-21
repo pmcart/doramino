@@ -1,9 +1,11 @@
-name: Deploy website to GitHub Pages
+name: Deploy landing page to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ['website/**']
+    paths:
+      - 'Doramino-New/source/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -21,14 +23,30 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: Doramino-New/source
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Upload website as Pages artifact
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Doramino-New/source/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build:static
+
+      - name: Upload site as Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: website
+          path: Doramino-New/source/dist-static
 
       - name: Deploy to GitHub Pages
         id: deployment
