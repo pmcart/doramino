@@ -91,7 +91,7 @@ export default function Page(){
  </section>
  <section className="end"><div className="inner"><h2>Protect your <em>roster.</em></h2><button className="primary" onClick={()=>open('access')}>Get early access</button></div></section>
  </main>
- <footer className="inner"><Logo/><span>© 2026 Doramino</span><a href="#home">Back to top</a></footer>
+ <footer className="inner"><Logo/><span>© 2026 Doramino</span><a href="/guides/remove-deepfake-ads-talent-agencies/">Guide: removing deepfake ads</a><a href="#home">Back to top</a></footer>
  <dialog ref={dialog} aria-labelledby="modalHeading" onClick={(event)=>{if(event.target===event.currentTarget)dialog.current?.close()}}>
  <div className="modal"><button className="close" aria-label="Close dialog" onClick={()=>dialog.current?.close()}><X size={21}/></button>
  {modal==='access'?state==='success'?<div role="status"><CircleCheck size={38} color="var(--green)"/><h3 id="modalHeading">You’re on the list.</h3><p>We’ve saved your request. We’ll be in touch when we open early access for agencies.</p><button className="primary" onClick={()=>dialog.current?.close()}>Done</button></div>:

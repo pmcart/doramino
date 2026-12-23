@@ -26,6 +26,8 @@ Open the local address printed by the server. The form on a local build posts to
 - source/app/globals.css contains responsive styles and animation.
 - source/public contains the web assets and font licences.
 - source/static/index.html contains the page title, description and social sharing tags.
+- source/static/guides/ holds the guide pages (the first is /guides/remove-deepfake-ads-talent-agencies/, added 23 December 2026). Each is plain HTML with its own title and description; source/static/guide.ts and source/app/guide.css give it the site's styles. A new guide needs its own line in source/vite.static.config.ts and in source/public/sitemap.xml, and a link from a page that is already live.
+- source/public/robots.txt and source/public/sitemap.xml tell search engines which pages exist.
 - source/scripts/build-static.mjs and source/vite.static.config.ts build the static site into source/dist-static.
 
 The example detections and legal notices on the page are fictional.
